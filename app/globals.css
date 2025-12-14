@@ -1,0 +1,115 @@
+@import 'tailwindcss';
+
+@theme inline {
+  --font-sans: 'Geist', system-ui, -apple-system, sans-serif;
+  --font-mono: 'Geist Mono', monospace;
+  
+  /* Western Heritage Color Palette */
+  --color-background: #faf8f3;
+  --color-foreground: #2b2520;
+  --color-primary: #8b6f47;
+  --color-primary-dark: #3d2817;
+  --color-accent: #2d5016;
+  --color-accent-light: #6b9f3f;
+  --color-neutral: #d4cfc3;
+  --color-neutral-light: #e8e3d8;
+  --color-error: #d32f2f;
+  --color-success: #2d5016;
+  --color-border: #d4cfc3;
+  --color-ring: #8b6f47;
+  
+  --radius: 0.375rem;
+}
+
+/* Removed @apply border-border from universal selector - not compatible with TailwindCSS v4 in this context */
+
+body {
+  @apply bg-background text-foreground;
+}
+
+/* Smooth scrolling */
+html {
+  scroll-behavior: smooth;
+}
+
+/* Image optimization */
+img {
+  @apply max-w-full h-auto;
+}
+
+/* Typography */
+h1, h2, h3, h4, h5, h6 {
+  @apply font-serif font-bold tracking-tight;
+}
+
+h1 {
+  @apply text-4xl md:text-5xl;
+}
+
+h2 {
+  @apply text-3xl md:text-4xl;
+}
+
+h3 {
+  @apply text-xl md:text-2xl;
+}
+
+/* Links */
+a {
+  @apply transition-colors duration-200;
+}
+
+/* Animations */
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes slideUp {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes scaleIn {
+  from {
+    opacity: 0;
+    transform: scale(0.95);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+.fade-in {
+  animation: fadeIn 0.3s ease-in;
+}
+
+.slide-up {
+  animation: slideUp 0.3s ease-out;
+}
+
+.scale-in {
+  animation: scaleIn 0.3s ease-out;
+}
+
+/* Remove border-border utility class that doesn't exist in theme */
+@layer base {
+  :focus-visible {
+    @apply outline outline-2 outline-offset-2;
+  }
+
+  body {
+    @apply bg-background text-foreground;
+  }
+}
